@@ -1,13 +1,19 @@
+'use client';
 
-function buttonConnect() {
-const navigate = ()=>{
-    // pou li voye nan page formulaire la
-}
+import { useRouter } from 'next/navigation';
+
+function ButtonConnect() {
+  const router = useRouter();
+
+  const navigate = () => {
+    router.push('/form'); // ale nan src/app/form/
+  };
+
   return (
     <div>
-        <button onClick={navigate}>Connecter vous</button>
+      <button onClick={navigate}>Connecter vous</button>
     </div>
-  )
+  );
 }
 
-export default buttonConnect
+export default ButtonConnect;

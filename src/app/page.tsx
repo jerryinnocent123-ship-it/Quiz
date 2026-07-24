@@ -1,13 +1,10 @@
-import Header from "@/components/header";
-import LitleMessage from "@/components/litleMessage";
+import Home from './home/page';
 
-
-export default function Home() {
+export default function HomePage() {
+  
   return (
-   
-    <div>
-      <Header />
-      <LitleMessage />
+    <div className="flex flex-col items-center justify-center min-h-screen py-2">
+      <Home />
     </div>
-  );
+  )
 }

@@ -1,9 +1,11 @@
+import HeroAbout from "@/components/heroAbout";
+import Footer from "@/components/footer";
 
 function About() {
   return (
     <div>
-        <h1>About page</h1>
-       
+     <HeroAbout />
+     <Footer />
     </div>
   )
 }
