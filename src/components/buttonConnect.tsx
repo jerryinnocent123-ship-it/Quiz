@@ -1,17 +1,20 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+type ButtonConnectProps = {
+  name:string
+}
 
-function ButtonConnect() {
+function ButtonConnect(props:ButtonConnectProps) {
   const router = useRouter();
 
-  const navigate = () => {
+  const connect = () => {
     router.push('/form'); // ale nan src/app/form/
   };
 
   return (
     <div>
-      <button onClick={navigate}>Connecter vous</button>
+      <button onClick={connect}>{props.name}</button>
     </div>
   );
 }
