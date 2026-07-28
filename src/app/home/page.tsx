@@ -1,5 +1,5 @@
 "use client";
-import Footer from "@/components/footer";
+
 import Image from "next/image";
 
 
@@ -10,10 +10,10 @@ export default function Home() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-12">
           <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-            Bienvenue dans Quiz Platform BM
+            Bienvenue dans Quiz BM
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            De Beginner à Master, progressez à votre rythme avec nos quiz interactifs
+            De Debutant à Professionnel, progressez à votre rythme avec nos quiz interactifs
           </p>
         </div>
 
@@ -122,21 +122,25 @@ export default function Home() {
               <div className="text-6xl mb-4">
 
                 <Image
-                  src="/logo.jpeg"
+                  src="/banner.jpg"
                   alt="Quiz Platform Banner"
                   fill
                   className="object-cover"
                   priority
                 />
               </div>
-
+            </div>
+            <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-center w-full max-w-4xl px-6">
+              <p className="text-white text-base sm:text-lg font-semibold drop-shadow-lg [text-shadow:_0_2px_4px_rgba(0,0,0,0.8)]">
+                Nous sommes ravis de vous accueillir sur notre plateforme d'apprentissage interactive. Préparez-vous à relever des défis, à tester vos connaissances et à progresser à votre rythme. Que vous soyez débutant ou expert, Quiz Platform BM est conçu pour vous aider à atteindre vos objectifs d'apprentissage. Bonne chance et amusez-vous bien !
+              </p>
             </div>
           </div>
 
         </div>
       </div>
     </div>
-    
+
   </>
   );
 }

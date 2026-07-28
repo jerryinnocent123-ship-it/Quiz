@@ -75,7 +75,7 @@ function Header() {
   }, [isMenuOpen]);
 
   return (
-    <header className="w-full bg-gradient-to-b from-black to-gray-800 relative z-50">
+    <header className="w-full bg-gradient-to-b from-black to-gray-800 fixed top-0 z-50 shadow-md">
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
         <div className="flex items-center justify-between">
           <h1 className="text-xl sm:text-2xl font-bold text-white whitespace-nowrap">
@@ -84,28 +84,16 @@ function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-4">
-            <button
-              onClick={goToHome}
-              className="text-white hover:text-gray-300 transition-colors text-sm sm:text-base whitespace-nowrap"
-            >
+            <button onClick={goToHome} className="text-white hover:text-gray-300 transition-colors text-sm sm:text-base whitespace-nowrap">
               Home
             </button>
-            <button
-              onClick={goToQuiz}
-              className="text-white hover:text-gray-300 transition-colors text-sm sm:text-base whitespace-nowrap"
-            >
+            <button onClick={goToQuiz} className="text-white hover:text-gray-300 transition-colors text-sm sm:text-base whitespace-nowrap">
               Quiz
             </button>
-            <button
-              onClick={goToAbout}
-              className="text-white hover:text-gray-300 transition-colors text-sm sm:text-base whitespace-nowrap"
-            >
+            <button onClick={goToAbout} className="text-white hover:text-gray-300 transition-colors text-sm sm:text-base whitespace-nowrap">
               About
             </button>
-            <button
-              onClick={goToContact}
-              className="text-white hover:text-gray-300 transition-colors text-sm sm:text-base whitespace-nowrap"
-            >
+            <button onClick={goToContact} className="text-white hover:text-gray-300 transition-colors text-sm sm:text-base whitespace-nowrap">
               Contact
             </button>
             <ButtonConnect name="Connection" />
@@ -117,21 +105,9 @@ function Header() {
             className="md:hidden flex flex-col space-y-1.5 p-2"
             aria-label="Toggle menu"
           >
-            <span
-              className={`block w-7 h-0.5 bg-white transition-all duration-300 ${
-                isMenuOpen ? "rotate-45 translate-y-2" : ""
-              }`}
-            />
-            <span
-              className={`block w-7 h-0.5 bg-white transition-all duration-300 ${
-                isMenuOpen ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`block w-7 h-0.5 bg-white transition-all duration-300 ${
-                isMenuOpen ? "-rotate-45 -translate-y-2" : ""
-              }`}
-            />
+            <span className={`block w-7 h-0.5 bg-white transition-all duration-300 ${isMenuOpen ? "rotate-45 translate-y-2" : ""}`} />
+            <span className={`block w-7 h-0.5 bg-white transition-all duration-300 ${isMenuOpen ? "opacity-0" : ""}`} />
+            <span className={`block w-7 h-0.5 bg-white transition-all duration-300 ${isMenuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
           </button>
         </div>
       </div>
@@ -144,28 +120,16 @@ function Header() {
             className="fixed top-0 right-0 h-full w-64 bg-gradient-to-b from-black to-gray-800 shadow-xl z-50 animate-slide-in"
           >
             <div className="flex flex-col pt-20 px-6 space-y-4">
-              <button
-                onClick={goToHome}
-                className="text-white hover:text-gray-300 transition-colors text-lg py-3 border-b border-gray-700"
-              >
+              <button onClick={goToHome} className="text-white hover:text-gray-300 transition-colors text-lg py-3 border-b border-gray-700">
                 Home
               </button>
-              <button
-                onClick={goToQuiz}
-                className="text-white hover:text-gray-300 transition-colors text-lg py-3 border-b border-gray-700"
-              >
+              <button onClick={goToQuiz} className="text-white hover:text-gray-300 transition-colors text-lg py-3 border-b border-gray-700">
                 Quiz
               </button>
-              <button
-                onClick={goToAbout}
-                className="text-white hover:text-gray-300 transition-colors text-lg py-3 border-b border-gray-700"
-              >
+              <button onClick={goToAbout} className="text-white hover:text-gray-300 transition-colors text-lg py-3 border-b border-gray-700">
                 About
               </button>
-              <button
-                onClick={goToContact}
-                className="text-white hover:text-gray-300 transition-colors text-lg py-3 border-b border-gray-700"
-              >
+              <button onClick={goToContact} className="text-white hover:text-gray-300 transition-colors text-lg py-3 border-b border-gray-700">
                 Contact
               </button>
               <div className="pt-4">

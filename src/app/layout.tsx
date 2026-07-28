@@ -31,7 +31,7 @@ export default function RootLayout({
     >
       <body className="h-full flex flex-col">
         <Header />
-        <main className="flex-1">
+        <main className="flex-1 pt-20">
           {children}
         </main>
         <Footer />

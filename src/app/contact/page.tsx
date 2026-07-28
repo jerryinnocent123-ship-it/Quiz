@@ -1,9 +1,9 @@
-
+import Contacts from "@/components/contact";
 
 function Contact() {
   return (
     <div> 
-        this page Contact
+        <Contacts />
     </div>
   )
 }

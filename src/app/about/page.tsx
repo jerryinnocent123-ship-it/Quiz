@@ -20,6 +20,7 @@ export default function About() {
           </p>
         </div>
 
+
         {/* Main Content Card */}
         <div className="bg-white rounded-2xl shadow-lg p-8 md:p-10 mb-8">
           
