@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 
 export default function About() {
   const router = useRouter()
@@ -16,7 +15,7 @@ export default function About() {
           </h1>
           <div className="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
           <p className="mt-4 text-lg text-gray-600">
-            De Beginner à Master - Votre plateforme d'apprentissage interactive
+            De Beginner à Master - Votre plateforme d&apos;apprentissage interactive
           </p>
         </div>
 
@@ -27,13 +26,13 @@ export default function About() {
           {/* Description */}
           <div className="mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Qu'est-ce que BM Quiz ?
+              Qu&apos;est-ce que BM Quiz ?
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              BM Quiz est une plateforme d'apprentissage en ligne conçue pour aider 
+              BM Quiz est une plateforme d&apos;apprentissage en ligne conçue pour aider 
               les apprenants de tous niveaux à progresser dans leurs connaissances 
               à travers des quiz interactifs et adaptatifs. Que vous soyez débutant 
-              ou expert, notre plateforme vous offre un parcours d'apprentissage 
+              ou expert, notre plateforme vous offre un parcours d&apos;apprentissage 
               personnalisé pour atteindre vos objectifs.
             </p>
           </div>
@@ -57,11 +56,11 @@ export default function About() {
               🎯 Pourquoi ce site existe ?
             </h3>
             <p className="text-gray-700 leading-relaxed">
-              Notre mission est de rendre l'apprentissage accessible, amusant et 
+              Notre mission est de rendre l&apos;apprentissage accessible, amusant et 
               efficace pour tous. Nous croyons que chacun mérite une éducation de 
               qualité, et notre plateforme est conçue pour briser les barrières 
-              traditionnelles de l'apprentissage en offrant des quiz interactifs 
-              qui s'adaptent à votre rythme.
+              traditionnelles de l&apos;apprentissage en offrant des quiz interactifs 
+              qui s&apos;adaptent à votre rythme.
             </p>
           </div>
 
@@ -89,7 +88,7 @@ export default function About() {
               </li>
               <li className="flex items-start space-x-3">
                 <span className="text-green-500 mt-1">✓</span>
-                <span><strong>Communauté</strong> - Rejoignez une communauté d'apprenants passionnés</span>
+                <span><strong>Communauté</strong> - Rejoignez une communauté d&apos;apprenants passionnés</span>
               </li>
             </ul>
           </div>
@@ -138,7 +137,7 @@ export default function About() {
                   Fondateur
                 </h3>
                 <p className="text-xl font-bold text-gray-900">J&J Group and Jey_Services</p>
-                <p className="text-sm text-gray-600">Passionnés d'éducation et de technologie</p>
+                <p className="text-sm text-gray-600">Passionnés d&apos;éducation et de technologie</p>
               </div>
             </div>
           </div>

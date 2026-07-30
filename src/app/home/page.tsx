@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ButtonConnect from "@/components/buttonConnect"
 
 
 export default function Home() {
@@ -21,11 +21,11 @@ export default function Home() {
         <div className="bg-white rounded-xl shadow-lg p-8 mb-12">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">À Propos du Site</h2>
           <p className="text-gray-700 leading-relaxed">
-            Quiz Platform BM est une plateforme d'apprentissage interactive conçue pour vous aider
+            Quiz Platform BM est une plateforme d&apos;apprentissage interactive conçue pour vous aider
             à maîtriser vos connaissances étape par étape. Que vous soyez débutant ou expert,
             nos quiz adaptatifs vous permettent de progresser à votre propre rythme. Avec des
             questions variées et des explications détaillées, chaque session est une opportunité
-            d'apprendre et de vous améliorer.
+            d&apos;apprendre et de vous améliorer.
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export default function Home() {
           <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-2xl hover:scale-105 transition-all duration-300 cursor-pointer border border-gray-100">
             <div className="text-4xl mb-4">🏆</div>
             <h3 className="text-xl font-bold text-gray-900 mb-2">Classement</h3>
-            <p className="text-gray-600">Comparez vos scores avec d'autres apprenants</p>
+            <p className="text-gray-600">Comparez vos scores avec d&apos;autres apprenants</p>
           </div>
           <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-2xl hover:scale-105 transition-all duration-300 cursor-pointer border border-gray-100">
             <div className="text-4xl mb-4">💡</div>
@@ -114,26 +114,38 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Large Image Section */}
-        <div className="relative w-full h-96 md:h-[500px] lg:h-[600px] rounded-2xl overflow-hidden shadow-xl mb-12 bg-gradient-to-br from-blue-500 to-purple-600">
-          {/* Placeholder - Replace with your actual image */}
-          <div className="absolute inset-0 flex items-center justify-center text-white">
-            <div className="text-center">
-              <div className="text-6xl mb-4">
 
-                <Image
-                  src="/banner.jpg"
-                  alt="Quiz Platform Banner"
-                  fill
-                  className="object-cover"
-                  priority
-                />
+        <div className="relative w-full h-96 md:h-[500px] lg:h-[600px] rounded-2xl overflow-hidden shadow-xl mb-12 bg-gradient-to-br from-black-500 to-purple-600">
+
+          <div className="absolute inset-0 flex items-center justify-center text-white">
+            <div className="text-center px-6 sm:px-12">
+              <div className="text-6xl mb-4 font-extrabold drop-shadow-lg [text-shadow:_0_2px_4px_rgba(0,0,0,0.8)]">
+
+                Quiz Platform BM
               </div>
             </div>
-            <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-center w-full max-w-4xl px-6">
-              <p className="text-white text-base sm:text-lg font-semibold drop-shadow-lg [text-shadow:_0_2px_4px_rgba(0,0,0,0.8)]">
-                Nous sommes ravis de vous accueillir sur notre plateforme d'apprentissage interactive. Préparez-vous à relever des défis, à tester vos connaissances et à progresser à votre rythme. Que vous soyez débutant ou expert, Quiz Platform BM est conçu pour vous aider à atteindre vos objectifs d'apprentissage. Bonne chance et amusez-vous bien !
+          </div>
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-full max-w-4xl px-4 text-center">
+            <div className="rounded-xl bg-white/90 backdrop-blur-sm p-5 sm:bg-transparent sm:p-0">
+              <p className="text-gray-900 sm:text-white text-base sm:text-lg font-medium leading-relaxed sm:drop-shadow-lg">
+                Nous sommes ravis de vous accueillir sur notre plateforme d&apos;apprentissage interactive.
+                Préparez-vous à relever des défis, à tester vos connaissances et à progresser à votre rythme.
+                Que vous soyez débutant ou expert, Quiz Platform BM est conçu pour vous aider à atteindre
+                vos objectifs d&apos;apprentissage. Bonne chance et amusez-vous bien !
               </p>
+            </div>
+
+            <div
+              className="
+      mt-6 inline-block rounded-lg p-6 shadow-lg
+      bg-bleu
+      md:hover:ring-2
+      md:hover:ring-white/70
+      md:hover:shadow-xl
+      transition-all duration-300
+    "
+            >
+              <ButtonConnect name="Commencer le Quiz" />
             </div>
           </div>
 
