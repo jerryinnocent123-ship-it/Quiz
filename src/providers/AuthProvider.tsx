@@ -24,7 +24,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refresh = async () => {
+    console.log('🔄 AuthProvider.refresh: starting');
     const currentUser = await getCurrentUser();
+    console.log('🔄 AuthProvider.refresh: result', currentUser ? { role: currentUser.role, email: currentUser.email } : null);
     setUser(currentUser);
   };
 

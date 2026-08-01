@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/header"; 
 import Footer from "@/components/footer";
 import { AuthProvider } from "@/providers/AuthProvider";
+import { Toaster } from '@/components/ui/sonner';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,10 +35,11 @@ export default function RootLayout({
       <body className="h-full flex flex-col" suppressHydrationWarning>
         <AuthProvider>
         <Header />
-        <main className="flex-1 pt-20">
+        <main className="flex-1 pt-20 bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
           {children}
         </main>
         <Footer />
+        <Toaster />
         </AuthProvider>
       </body>
     </html>

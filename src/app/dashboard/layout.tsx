@@ -1,6 +1,6 @@
 // app/dashboard/layout.tsx
 import { Sidebar } from '@/components/dashboard/Sidebar';
-import { getCurrentUser } from '@/services/auth.service';
+import { getServerUser } from '@/services/auth-server.service';
 import { redirect } from 'next/navigation';
 
 export default async function DashboardLayout({
@@ -8,7 +8,9 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const user = await getCurrentUser();
+  console.log('🧭 DashboardLayout: checking server user');
+  const user = await getServerUser();
+  console.log('🧭 DashboardLayout: server user', user ? { role: user.role, email: user.email } : null);
   if (!user) redirect('/login');
 
   return (

@@ -2,11 +2,15 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import ButtonConnect from "./buttonConnect";
+import { useAuth } from '@/providers/AuthProvider';
+import { logout } from '@/services/auth.service';
+import { Button } from '@/components/ui/button';
 
 function Header() {
   const router = useRouter();
+  const { user, refresh } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   const goToHome = () => {
@@ -27,6 +31,25 @@ function Header() {
   const goToContact = () => {
     router.push("/contact");
     setIsMenuOpen(false);
+  };
+
+  const handleDashboard = () => {
+    if (!user) return;
+    router.push(`/dashboard/${user.role}`);
+    setIsMenuOpen(false);
+  };
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    try {
+      await logout();
+      await refresh();
+      router.push('/');
+      router.refresh();
+    } finally {
+      setIsLoggingOut(false);
+      setIsMenuOpen(false);
+    }
   };
 
   // Close menu when clicking outside
@@ -96,7 +119,23 @@ function Header() {
             <button onClick={goToContact} className="text-white hover:text-gray-300 transition-colors text-sm sm:text-base whitespace-nowrap">
               Contact
             </button>
-            <ButtonConnect name="Connection" />
+            {user ? (
+              <>
+                <div className="rounded-full bg-white/10 px-3 py-1 text-sm text-white">
+                  {user.username} · {user.role}
+                </div>
+                <Button variant="secondary" size="sm" onClick={handleDashboard}>
+                  Dashboard
+                </Button>
+                <Button variant="outline" size="sm" onClick={handleLogout} disabled={isLoggingOut} className='text-black'>
+                  {isLoggingOut ? 'Déconnexion…' : 'Logout'}
+                </Button>
+              </>
+            ) : (
+              <Button variant="secondary" size="sm" onClick={() => router.push('/login')}>
+                Login
+              </Button>
+            )}
           </div>
 
           {/* Mobile Hamburger Menu Button */}
@@ -132,8 +171,20 @@ function Header() {
               <button onClick={goToContact} className="text-white hover:text-gray-300 transition-colors text-lg py-3 border-b border-gray-700">
                 Contact
               </button>
-              <div className="pt-4">
-                <ButtonConnect name="Connection" />
+              <div className="pt-4 space-y-2">
+                {user ? (
+                  <>
+                    <div className="text-sm text-white/80">
+                      {user.username} · {user.role}
+                    </div>
+                    <Button className="w-full" onClick={handleDashboard}>Dashboard</Button>
+                    <Button variant="outline" className="w-full text-black" onClick={handleLogout} disabled={isLoggingOut}>
+                      {isLoggingOut ? 'Déconnexion…' : 'Logout'}
+                    </Button>
+                  </>
+                ) : (
+                  <Button className="w-full" onClick={() => router.push('/login')}>Login</Button>
+                )}
               </div>
             </div>
           </div>

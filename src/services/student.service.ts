@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { supabase as browserSupabase } from '@/lib/supabase';
 
 export interface QuizAttempt {
   id: string;
@@ -21,6 +21,14 @@ type AttemptWithJoins = QuizAttempt & {
   profiles: { username: string } | null; // attention : jointure ambigüe, on va corriger plus bas
 };
 
+async function getSupabaseClient() {
+  if (typeof window === 'undefined') {
+    const { createSupabaseServerClient } = await import('@/lib/supabase/server');
+    return await createSupabaseServerClient();
+  }
+  return browserSupabase;
+}
+
 // La requête Supabase doit être corrigée pour inclure le professeur via quiz
 // On utilisera une vue ou une requête en deux temps, mais pour l'instant on garde la logique existante en la typant proprement
 export async function getStudentAttempts(studentId: string): Promise<QuizAttempt[]> {
@@ -29,7 +37,8 @@ export async function getStudentAttempts(studentId: string): Promise<QuizAttempt
   // On récupère d'abord les tentatives avec le titre du quiz, puis on récupère le teacher_username séparément.
   // Je vais proposer une version corrigée qui évite l'imbrication.
   // --- version corrigée ---
-  const { data: attempts, error } = await supabase
+  const supabaseClient = await getSupabaseClient();
+  const { data: attempts, error } = await supabaseClient
     .from('quiz_attempts')
     .select(`*, quizzes(title, teacher_id)`)
     .eq('student_id', studentId)
@@ -41,7 +50,7 @@ export async function getStudentAttempts(studentId: string): Promise<QuizAttempt
   const teacherIds = [...new Set(attempts.map(a => a.quizzes?.teacher_id).filter(Boolean))] as string[];
   let teacherMap: Record<string, string> = {};
   if (teacherIds.length > 0) {
-    const { data: teachers } = await supabase
+    const { data: teachers } = await supabaseClient
       .from('profiles')
       .select('id, username')
       .in('id', teacherIds);
@@ -58,7 +67,8 @@ export async function getStudentAttempts(studentId: string): Promise<QuizAttempt
 }
 
 export async function getStudentStatistics(studentId: string) {
-  const { data, error } = await supabase
+  const supabaseClient = await getSupabaseClient();
+  const { data, error } = await supabaseClient
     .from('student_statistics')
     .select('*')
     .eq('student_id', studentId)

@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { supabase as browserSupabase } from '@/lib/supabase';
 
 export interface Profile {
   id: string;
@@ -9,8 +9,17 @@ export interface Profile {
   created_at: string;
 }
 
+async function getSupabaseClient() {
+  if (typeof window === 'undefined') {
+    const { createSupabaseServerClient } = await import('@/lib/supabase/server');
+    return await createSupabaseServerClient();
+  }
+  return browserSupabase;
+}
+
 export async function getAllProfiles(): Promise<Profile[]> {
-  const { data, error } = await supabase
+  const supabaseClient = await getSupabaseClient();
+  const { data, error } = await supabaseClient
     .from('profiles')
     .select('*')
     .order('created_at', { ascending: false });
@@ -20,7 +29,8 @@ export async function getAllProfiles(): Promise<Profile[]> {
 }
 
 export async function getAdminStatistics() {
-  const { data, error } = await supabase
+  const supabaseClient = await getSupabaseClient();
+  const { data, error } = await supabaseClient
     .from('admin_statistics')
     .select('*')
     .single();

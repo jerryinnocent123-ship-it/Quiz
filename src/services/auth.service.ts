@@ -1,5 +1,5 @@
 // services/auth.service.ts
-import { supabase } from '@/lib/supabase';
+import { supabase as browserSupabase } from '@/lib/supabase';
 import type { Session } from '@supabase/supabase-js';
 
 export type UserRole = 'admin' | 'teacher' | 'student';
@@ -12,6 +12,14 @@ export interface AuthUser {
   isActive: boolean;
 }
 
+async function getSupabaseClient() {
+  if (typeof window === 'undefined') {
+    const { createSupabaseServerClient } = await import('@/lib/supabase/server');
+    return await createSupabaseServerClient();
+  }
+  return browserSupabase;
+}
+
 export function usernameToEmail(username: string): string {
   return `${username}@internal.quiz`;
 }
@@ -19,16 +27,19 @@ export function usernameToEmail(username: string): string {
 export async function loginWithUsername(username: string, code: string): Promise<AuthUser> {
   const email = usernameToEmail(username);
 
-  const { data, error } = await supabase.auth.signInWithPassword({
+  const supabaseClient = await getSupabaseClient();
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
     email,
     password: code,
   });
+
+  console.log('🔐 Supabase auth response:', { error: error?.message ?? null, user: data.user?.id ?? null, email: data.user?.email ?? null });
 
   if (error || !data.user) {
     throw new Error(error?.message || 'Identifiants invalides');
   }
 
-  const { data: profile, error: profileError } = await supabase
+  const { data: profile, error: profileError } = await supabaseClient
     .from('profiles')
     .select('username, role, is_active')
     .eq('id', data.user.id)
@@ -37,12 +48,12 @@ export async function loginWithUsername(username: string, code: string): Promise
 
   if (profileError || !profile) {
     console.log('Error fetching profile:', profileError);
-    await supabase.auth.signOut();
+    await supabaseClient.auth.signOut();
     throw new Error('Profil utilisateur introuvable');
   }
 
   if (!profile.is_active) {
-    await supabase.auth.signOut();
+    await supabaseClient.auth.signOut();
     throw new Error('Compte désactivé');
   }
 
@@ -56,29 +67,36 @@ export async function loginWithUsername(username: string, code: string): Promise
 }
 
 export async function logout(): Promise<void> {
-  await supabase.auth.signOut();
+  const supabaseClient = await getSupabaseClient();
+  await supabaseClient.auth.signOut();
 }
 
 export async function getSession(): Promise<Session | null> {
-  const { data: { session } } = await supabase.auth.getSession();
+  const supabaseClient = await getSupabaseClient();
+  const { data: { session } } = await supabaseClient.auth.getSession();
   return session;
 }
 
 export async function getCurrentUser(): Promise<AuthUser | null> {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session?.user) return null;
+  const supabaseClient = await getSupabaseClient();
+  const {
+    data: { user },
+    error: userError,
+  } = await supabaseClient.auth.getUser();
 
-  const { data: profile, error } = await supabase
+  if (userError || !user) return null;
+
+  const { data: profile, error } = await supabaseClient
     .from('profiles')
     .select('username, role, is_active')
-    .eq('id', session.user.id)
+    .eq('id', user.id)
     .single();
 
   if (error || !profile || !profile.is_active) return null;
 
   return {
-    id: session.user.id,
-    email: session.user.email!,
+    id: user.id,
+    email: user.email!,
     username: profile.username,
     role: profile.role as UserRole,
     isActive: profile.is_active,

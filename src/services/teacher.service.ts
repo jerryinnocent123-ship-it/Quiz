@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { supabase as browserSupabase } from '@/lib/supabase';
 
 export interface TeacherStudent {
   profile_id: string;
@@ -8,8 +8,17 @@ export interface TeacherStudent {
   created_at: string;
 }
 
+async function getSupabaseClient() {
+  if (typeof window === 'undefined') {
+    const { createSupabaseServerClient } = await import('@/lib/supabase/server');
+    return await createSupabaseServerClient();
+  }
+  return browserSupabase;
+}
+
 export async function getTeacherStudents(teacherId: string): Promise<TeacherStudent[]> {
-  const { data, error } = await supabase
+  const supabaseClient = await getSupabaseClient();
+  const { data, error } = await supabaseClient
     .from('students')
     .select(`profile_id, profiles!students_profile_id_fkey(username, email, is_active, created_at)`)
     .eq('teacher_id', teacherId);
@@ -34,7 +43,8 @@ export async function getTeacherStudents(teacherId: string): Promise<TeacherStud
 }
 
 export async function getTeacherStatistics(teacherId: string) {
-  const { data, error } = await supabase
+  const supabaseClient = await getSupabaseClient();
+  const { data, error } = await supabaseClient
     .from('teacher_statistics')
     .select('*')
     .eq('teacher_id', teacherId)

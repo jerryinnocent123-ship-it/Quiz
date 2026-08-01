@@ -35,10 +35,13 @@ export function LoginForm() {
     setError(null);
     setLoading(true);
     try {
+      console.log('🪪 LoginForm: submitting credentials for', values.username);
       const user = await loginWithUsername(values.username, values.code);
+      console.log('🪪 LoginForm: login success', { role: user.role, email: user.email });
       await refresh();
-
-      router.push(`/dashboard/${user.role}`);
+      console.log('🪪 LoginForm: router.replace ->', `/dashboard/${user.role}`);
+      router.replace(`/dashboard/${user.role}`);
+      router.refresh();
     } catch (err: unknown) {
       
       const message =
@@ -48,6 +51,8 @@ export function LoginForm() {
       setLoading(false);
     }
   }
+
+
 
   return (
     <Card className="shadow-xl">

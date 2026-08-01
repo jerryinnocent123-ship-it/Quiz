@@ -5,10 +5,8 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse } from 'next/server';
 
 export async function middleware(request: NextRequest) {
-  // 1. Rafraîchir la session et préparer la réponse de base
   const supabaseResponse = await updateSession(request);
 
-  // 2. Créer un client serveur pour interroger le profil
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -18,19 +16,21 @@ export async function middleware(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) =>
-            request.cookies.set(name, value)
-          );
-          // On ne touche pas à la réponse ici, updateSession l'a déjà fait
+          cookiesToSet.forEach(({ name, value, options }) => {
+            request.cookies.set(name, value);
+            supabaseResponse.cookies.set(name, value, options);
+          });
         },
       },
     }
   );
 
-  // 3. Récupérer la session
   const {
     data: { session },
   } = await supabase.auth.getSession();
+
+  console.log('SESSION:', !!session);
+  console.log('USER:', session?.user?.email);
 
   const url = request.nextUrl.clone();
 
@@ -43,6 +43,7 @@ export async function middleware(request: NextRequest) {
         .select('role')
         .eq('id', session.user.id)
         .single();
+        
 
       if (profile) {
         url.pathname = `/dashboard/${profile.role}`;
@@ -50,6 +51,7 @@ export async function middleware(request: NextRequest) {
       }
     }
     return supabaseResponse; // Laisse passer la réponse de session
+    
   }
 
   // 4. Routes protégées
