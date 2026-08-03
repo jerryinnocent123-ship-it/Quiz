@@ -6,6 +6,7 @@ export interface TeacherStudent {
   email: string;
   is_active: boolean;
   created_at: string;
+  full_name?: string | null;
 }
 
 async function getSupabaseClient() {
@@ -20,7 +21,7 @@ export async function getTeacherStudents(teacherId: string): Promise<TeacherStud
   const supabaseClient = await getSupabaseClient();
   const { data, error } = await supabaseClient
     .from('students')
-    .select(`profile_id, profiles!students_profile_id_fkey(username, email, is_active, created_at)`)
+    .select(`profile_id, profiles!students_profile_id_fkey(username, email, is_active, created_at, full_name)`)
     .eq('teacher_id', teacherId);
 
   if (error) throw error;
@@ -32,6 +33,7 @@ export async function getTeacherStudents(teacherId: string): Promise<TeacherStud
       email: string;
       is_active: boolean;
       created_at: string;
+      full_name?: string | null;
     } | null;
   }[]).map(s => ({
     profile_id: s.profile_id,
@@ -39,6 +41,7 @@ export async function getTeacherStudents(teacherId: string): Promise<TeacherStud
     email: s.profiles?.email ?? '',
     is_active: s.profiles?.is_active ?? false,
     created_at: s.profiles?.created_at ?? '',
+    full_name: s.profiles?.full_name ?? null,
   }));
 }
 

@@ -1,4 +1,4 @@
-import { getCurrentUser } from '@/services/auth.service';
+import { getCurrentUser } from '@/services/auth-server.service';
 import { getTeacherStatistics } from '@/services/teacher.service';
 import { getTeacherQuizzes } from '@/services/quiz.service';
 import { StatsCard } from '@/components/dashboard/StatsCard';

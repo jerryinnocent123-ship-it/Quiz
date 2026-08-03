@@ -1,7 +1,7 @@
 // providers/AuthProvider.tsx
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { getCurrentUser, type AuthUser } from '@/services/auth.service';
 import { supabase } from '@/lib/supabase';
 
@@ -23,28 +23,39 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const refresh = async () => {
-    console.log('🔄 AuthProvider.refresh: starting');
+  const refresh = useCallback(async () => {
     const currentUser = await getCurrentUser();
-    console.log('🔄 AuthProvider.refresh: result', currentUser ? { role: currentUser.role, email: currentUser.email } : null);
     setUser(currentUser);
-  };
+  }, []);
 
   useEffect(() => {
-    refresh().finally(() => setLoading(false));
+    let isMounted = true;
 
-    const { data: authListener } = supabase.auth.onAuthStateChange(async (event) => {
-      if (event === 'SIGNED_IN') {
+    const initialize = async () => {
+      try {
         await refresh();
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void initialize();
+
+    const { data: authListener } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+        void refresh();
       } else if (event === 'SIGNED_OUT') {
         setUser(null);
       }
     });
 
     return () => {
+      isMounted = false;
       authListener.subscription.unsubscribe();
     };
-  }, []);
+  }, [refresh]);
 
   return (
     <AuthContext.Provider value={{ user, loading, refresh }}>

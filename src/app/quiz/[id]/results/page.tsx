@@ -9,15 +9,15 @@ import { CheckCircle, XCircle, Clock } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
 interface Props {
-  params: { id: string };
-  searchParams: { attempt?: string };
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ attempt?: string }>;
 }
 
 export default async function QuizResultsPage({ params, searchParams }: Props) {
-  const attemptId = searchParams.attempt;
+  const [{ id }, { attempt: attemptId }] = await Promise.all([params, searchParams]);
   if (!attemptId) notFound();
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   // Récupérer la tentative
   const { data: attempt, error } = await supabase
@@ -100,7 +100,7 @@ export default async function QuizResultsPage({ params, searchParams }: Props) {
               <Link href="/dashboard/student/quizzes">Retour aux quiz</Link>
             </Button>
             <Button variant="outline" asChild>
-              <Link href={`/quiz/${params.id}`}>Refaire le quiz</Link>
+              <Link href={`/quiz/${id}`}>Refaire le quiz</Link>
             </Button>
           </div>
         </CardContent>

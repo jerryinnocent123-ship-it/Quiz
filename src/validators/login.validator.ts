@@ -2,9 +2,6 @@
 import { z } from 'zod';
 
 export const loginSchema = z.object({
-  role: z.enum(['teacher', 'student'], {
-    message: 'Veuillez sélectionner un rôle valide',
-  }),
   username: z
     .string()
     .min(1, 'Le nom d’utilisateur est requis')

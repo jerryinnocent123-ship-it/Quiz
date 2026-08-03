@@ -1,28 +1,29 @@
 // app/quiz/[id]/page.tsx
 import { notFound, redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { getCurrentUser } from '@/services/auth.service';
+import { getCurrentUser } from '@/services/auth-server.service';
 import { QuizPlayer } from '@/components/quiz/QuizPlayer';
 import type { Question } from '@/services/question.service';
 
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export default async function QuizPage({ params }: PageProps) {
+  const { id } = await params;
   const user = await getCurrentUser();
   if (!user) redirect('/login');
   if (user.role !== 'student') redirect(`/dashboard/${user.role}`);
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   // Vérifier que le quiz existe et est publié
   const { data: quiz, error: quizError } = await supabase
     .from('quizzes')
     .select('id, title, duration_minutes, is_published, teacher_id')
-    .eq('id', params.id)
+    .eq('id', id)
     .single();
 
   if (quizError || !quiz || !quiz.is_published) notFound();

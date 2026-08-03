@@ -6,10 +6,11 @@ import { QuizForm } from '@/components/quiz/QuizForm';
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export default async function EditQuizPage({ params }: PageProps) {
+  const { id } = await params;
   const user = await getServerUser();
   if (!user || user.role !== 'teacher') redirect('/login');
 
@@ -17,10 +18,10 @@ export default async function EditQuizPage({ params }: PageProps) {
   const { data: quiz, error } = await supabase
     .from('quizzes')
     .select('id, teacher_id')
-    .eq('id', params.id)
+    .eq('id', id)
     .single();
 
   if (error || !quiz || quiz.teacher_id !== user.id) notFound();
 
-  return <QuizForm teacherId={user.id} quizId={params.id} />;
+  return <QuizForm teacherId={user.id} quizId={id} />;
 }

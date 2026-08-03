@@ -7,6 +7,7 @@ export interface Profile {
   role: 'admin' | 'teacher' | 'student';
   is_active: boolean;
   created_at: string;
+  full_name?: string | null;
 }
 
 async function getSupabaseClient() {

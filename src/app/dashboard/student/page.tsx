@@ -1,4 +1,4 @@
-import { getCurrentUser } from '@/services/auth.service';
+import { getCurrentUser } from '@/services/auth-server.service';
 import { getStudentStatistics } from '@/services/student.service';
 import { getPublishedQuizzesForStudent } from '@/services/quiz.service';
 import { getStudentAttempts } from '@/services/student.service';

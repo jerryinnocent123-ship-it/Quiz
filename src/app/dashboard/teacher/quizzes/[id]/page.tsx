@@ -5,10 +5,11 @@ import { redirect, notFound } from 'next/navigation';
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export default async function TeacherQuizDetailPage({ params }: PageProps) {
+  const { id } = await params;
   const user = await getServerUser();
   if (!user || user.role !== 'teacher') redirect('/login');
 
@@ -16,7 +17,7 @@ export default async function TeacherQuizDetailPage({ params }: PageProps) {
   const { data: quiz, error } = await supabase
     .from('quizzes')
     .select('id, title, description, duration_minutes, is_published, teacher_id')
-    .eq('id', params.id)
+    .eq('id', id)
     .single();
 
   if (error || !quiz || quiz.teacher_id !== user.id) notFound();

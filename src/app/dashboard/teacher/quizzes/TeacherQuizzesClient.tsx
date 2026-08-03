@@ -75,9 +75,9 @@ export function TeacherQuizzesClient({ quizzes }: TeacherQuizzesClientProps) {
               <span>{quiz.question_count ?? 0} questions</span>
             </div>
             <div className="flex flex-wrap gap-2 pt-2">
-              <Button asChild variant="outline" size="sm">
-                <Link href={`/dashboard/teacher/quizzes/${quiz.id}/edit`}>Modifier</Link>
-              </Button>
+              <Link href={`/dashboard/teacher/quizzes/${quiz.id}/edit`} className="inline-flex h-7 items-center rounded-[min(var(--radius-md),12px)] border border-border bg-background px-2.5 text-[0.8rem] font-medium text-foreground transition-colors hover:bg-muted hover:text-foreground">
+                Modifier
+              </Link>
               <Button size="sm" variant="secondary" onClick={() => handleTogglePublished(quiz)} disabled={pendingId === quiz.id}>
                 {pendingId === quiz.id ? 'Chargement…' : quiz.is_published ? 'Dépublier' : 'Publier'}
               </Button>

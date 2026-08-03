@@ -10,11 +10,10 @@ import { loginWithUsername } from '@/services/auth.service';
 import { useAuth } from '@/providers/AuthProvider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Loader2, BookOpen, GraduationCap } from 'lucide-react';
+import { Loader2, BookOpen } from 'lucide-react';
 
 export function LoginForm() {
   const router = useRouter();
@@ -25,7 +24,6 @@ export function LoginForm() {
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      role: 'student',
       username: '',
       code: '',
     },
@@ -34,25 +32,19 @@ export function LoginForm() {
   async function onSubmit(values: LoginFormValues) {
     setError(null);
     setLoading(true);
+
     try {
-      console.log('🪪 LoginForm: submitting credentials for', values.username);
       const user = await loginWithUsername(values.username, values.code);
-      console.log('🪪 LoginForm: login success', { role: user.role, email: user.email });
       await refresh();
-      console.log('🪪 LoginForm: router.replace ->', `/dashboard/${user.role}`);
       router.replace(`/dashboard/${user.role}`);
       router.refresh();
     } catch (err: unknown) {
-      
-      const message =
-        err instanceof Error ? err.message : 'Erreur de connexion';
+      const message = err instanceof Error ? err.message : 'Erreur de connexion';
       setError(message);
     } finally {
       setLoading(false);
     }
   }
-
-
 
   return (
     <Card className="shadow-xl">
@@ -62,7 +54,7 @@ export function LoginForm() {
         </div>
         <CardTitle className="text-center text-2xl">Connexion</CardTitle>
         <CardDescription className="text-center">
-          Sélectionnez votre rôle et entrez vos identifiants
+          Entrez vos identifiants pour accéder à votre tableau de bord.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -73,36 +65,6 @@ export function LoginForm() {
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
-
-            <FormField
-              control={form.control}
-              name="role"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Vous êtes</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Sélectionnez un rôle" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="student">
-                        <span className="flex items-center gap-2">
-                          <GraduationCap className="h-4 w-4" /> Étudiant
-                        </span>
-                      </SelectItem>
-                      <SelectItem value="teacher">
-                        <span className="flex items-center gap-2">
-                          <BookOpen className="h-4 w-4" /> Professeur
-                        </span>
-                      </SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
 
             <FormField
               control={form.control}
